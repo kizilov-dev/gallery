@@ -1,0 +1,5 @@
+Credits — all third-party assets are CC0 1.0 (public domain), no attribution required:
+- Cars: mint.gg free 3D models (black, blue, burgundy, beige sedans)
+- Characters: Kenney Mini Characters (kenney.nl)
+- Furniture, plants, props, textures, HDRIs: Poly Haven (polyhaven.com)
+- Preloader art: generated for this site.

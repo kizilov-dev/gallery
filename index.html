@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gallery</title>
+  <meta name="description" content="A cat at the computer invites you into a gallery of projects." />
+  <meta name="theme-color" content="#f2f0ec" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div id="loader" role="status" aria-live="polite">
+    <div class="chase">
+      <div class="chase-stage" aria-hidden="true">
+        <div class="ground"><i></i></div>
+        <div class="cat-run"><i></i></div>
+      </div>
+      <span>Waking up the cat…</span>
+    </div>
+  </div>
+
+  <section id="intro">
+    <h1 class="sr-only">Gallery — click the monitor to enter the gallery</h1>
+    <button class="sr-only" type="button" onclick="window.__game && window.__game.openGame()">Enter the gallery</button>
+  </section>
+
+  <div id="hud" hidden>
+    <button id="back-to-cat" class="btn btn-ghost icon-btn" aria-label="Back to the cat" title="Back to the cat"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h4.6v-5.6h3.8V20h4.6V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <p id="hintGallery" class="hint-chip"></p>
+    <div id="guide" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="66" height="66"><path d="M12 3 L19 14 H14.5 V21 H9.5 V14 H5 Z" fill="currentColor"/></svg>
+    </div>
+    <button id="action" class="btn" hidden>View <kbd>E</kbd></button>
+    <div id="crosshair" aria-hidden="true"></div>
+    <button id="jump" class="btn btn-ghost" aria-label="Jump">⤒</button>
+    <div id="stick" aria-hidden="true"><i></i></div>
+  </div>
+
+  <div id="cat-bubble" aria-hidden="true"></div>
+  <div id="flash"></div>
+
+  <div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer-frame">
+      <div class="viewer-poster"></div>
+      <iframe id="frame" title="Project" loading="lazy" referrerpolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+    <div class="viewer-bar">
+      <button id="viewer-back" class="btn">← Back to gallery</button>
+      <span id="viewer-title"></span>
+      <a id="viewer-open" class="btn btn-ghost" target="_blank" rel="noopener">Open in new tab ↗</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <nav class="sr-only" aria-label="Projects" id="text-list"></nav>
+  <p class="sr-only"><a href="credits.txt">Credits and licenses</a></p>
+  <noscript><p style="padding:2rem;color:#fff">The 3D gallery needs JavaScript.</p></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

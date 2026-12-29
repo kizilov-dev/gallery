@@ -1,0 +1,178 @@
+:root {
+  --ink: #2b2118;
+  --cream: #fbf3e6;
+  --amber: #e8913f;
+  --night: #2a2238;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night); color: var(--cream); font-family: var(--sans); overscroll-behavior: none; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+body.gallery #gl { cursor: grab; }
+body.gallery #gl:active { cursor: grabbing; }
+
+.btn {
+  font: 600 15px/1 var(--sans); letter-spacing: .01em;
+  display: inline-flex; align-items: center; gap: .6em;
+  padding: 14px 22px; border-radius: 999px; border: 0;
+  background: var(--cream); color: var(--ink); cursor: pointer; text-decoration: none;
+  box-shadow: 0 8px 30px rgba(20, 10, 30, .28);
+  transition: transform .18s var(--ease-out), background .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { background: #fff; }
+.btn:active { transform: scale(.96); }
+.btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.btn-ghost { background: rgba(30, 22, 40, .55); color: var(--cream); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: none; }
+.btn-ghost:hover { background: rgba(30, 22, 40, .75); }
+kbd { font: 600 12px var(--sans); padding: 3px 7px; border-radius: 6px; background: var(--ink); color: var(--cream); }
+
+#loader { position: fixed; inset: 0; display: grid; place-items: center; background: #f2f0ec; color: var(--ink); font: italic 20px var(--serif); z-index: 50; transition: opacity .6s; }
+#loader.done { opacity: 0; pointer-events: none; }
+
+/* ---------- интро над котиком ---------- */
+#intro {
+  position: fixed; left: 0; right: 0; top: 0; padding: max(28px, env(safe-area-inset-top)) 32px 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  pointer-events: none; transition: opacity .4s, transform .4s var(--ease-out);
+}
+#intro > * { pointer-events: auto; }
+#intro .kicker { margin: 0; font: 600 13px var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+#intro h1 { margin: 0; font: 400 clamp(34px, 5vw, 64px)/1 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+#intro .hint { margin: 4px 0 10px; opacity: .75; max-width: 32ch; }
+#intro.out { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+#intro.out > * { pointer-events: none; }
+
+/* ---------- HUD галереи ---------- */
+#hud[hidden] { display: none; }
+#back-to-cat { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 16px; padding: 11px 18px; }
+.hint-chip { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; margin: 0; padding: 10px 16px; border-radius: 999px; background: rgba(30, 22, 40, .5); backdrop-filter: blur(8px); font-size: 13px; transition: opacity .8s; max-width: calc(100vw - 200px); }
+.hint-chip.gone { opacity: 0; }
+#action { position: fixed; left: 50%; bottom: max(32px, env(safe-area-inset-bottom)); transform: translateX(-50%); animation: pop .35s var(--ease-out); }
+#action:active { transform: translateX(-50%) scale(.96); }
+#action[hidden] { display: none; }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, 10px) scale(.9); } }
+#stick { display: none; position: fixed; left: 28px; bottom: max(28px, env(safe-area-inset-bottom)); width: 110px; height: 110px; border-radius: 50%; background: rgba(251, 243, 230, .18); border: 2px solid rgba(251, 243, 230, .35); touch-action: none; }
+#stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: rgba(251, 243, 230, .85); }
+@media (pointer: coarse) {
+  #stick { display: block; }
+  #action { left: auto; right: 24px; transform: none; bottom: max(52px, env(safe-area-inset-bottom)); }
+  #action:active { transform: scale(.96); }
+  #action kbd { display: none; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+}
+
+#flash { position: fixed; inset: 0; background: #fff8ee; opacity: 0; pointer-events: none; }
+#flash.on { animation: flash .7s ease-out; }
+@keyframes flash { 0% { opacity: 0 } 20% { opacity: .9 } 100% { opacity: 0 } }
+
+/* ---------- просмотр проекта ---------- */
+#viewer { position: fixed; z-index: 20; inset: 0; pointer-events: none; }
+#viewer[hidden] { display: none; }
+.viewer-frame {
+  position: fixed; overflow: hidden; background: #111; border-radius: 4px;
+  transition: left .7s var(--ease-out), top .7s var(--ease-out), width .7s var(--ease-out), height .7s var(--ease-out), border-radius .7s;
+  pointer-events: auto;
+}
+.viewer-poster { position: absolute; inset: 0; background-size: cover; background-position: top center; transition: opacity .6s; }
+#frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; opacity: 0; transition: opacity .6s; }
+#viewer.loaded #frame { opacity: 1; }
+#viewer.loaded .viewer-poster { opacity: 0; }
+.viewer-bar {
+  position: fixed; left: 0; right: 0; top: 0; padding: max(12px, env(safe-area-inset-top)) 12px 12px;
+  display: flex; align-items: center; gap: 12px; pointer-events: none;
+  opacity: 0; transform: translateY(-10px); transition: opacity .3s .45s, transform .3s .45s var(--ease-out);
+}
+.viewer-bar > * { pointer-events: auto; }
+#viewer.open .viewer-bar { opacity: 1; transform: none; }
+#viewer-title { font: 400 18px var(--serif); color: var(--cream); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: rgba(30, 22, 40, .55); padding: 10px 16px; border-radius: 999px; backdrop-filter: blur(8px); }
+#viewer-back { padding: 11px 18px; }
+#viewer-open { padding: 11px 16px; }
+@media (max-width: 600px) { #viewer-open { font-size: 0; padding: 11px 14px; } #viewer-open::after { content: '↗'; font-size: 16px; } #viewer-title { font-size: 15px; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-frame { transition-duration: .01s; }
+}
+@media (max-width: 600px) {
+  .hint-chip { top: calc(max(16px, env(safe-area-inset-top)) + 52px); left: 16px; right: auto; max-width: calc(100vw - 32px); }
+}
+
+/* главная на светлом фоне */
+body { background: #f2f0ec; }
+#intro { color: var(--ink); }
+#intro .btn { background: var(--ink); color: var(--cream); }
+#intro .btn:hover { background: #000; }
+
+#jump { display: none; position: fixed; right: 28px; bottom: max(124px, calc(env(safe-area-inset-bottom) + 96px)); width: 64px; height: 64px; padding: 0; justify-content: center; font-size: 26px; border-radius: 50%; touch-action: none; }
+@media (pointer: coarse) { #jump { display: inline-flex; } }
+
+/* обзор мышью: прицел и подсказка «кликни, чтобы осмотреться» */
+#crosshair { display: none; position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .35); pointer-events: none; }
+body.locked #crosshair { display: block; }
+body.locked #gl { cursor: none; }
+#look-prompt { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: 12px 20px; border-radius: 999px; background: rgba(20, 16, 24, .6); backdrop-filter: blur(8px); color: var(--cream); font: 500 15px var(--sans); pointer-events: none; }
+#look-prompt[hidden] { display: none; }
+/* главная — без текста: только значок колеса внизу */
+#intro { padding: 0; }
+
+/* ---------- прелоадер: рисованный котик гоняется за клубком ---------- */
+#loader .chase { display: grid; justify-items: center; gap: 14px; }
+#loader span { font: italic 18px var(--serif); color: var(--ink); opacity: .8; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { #loader * { animation-duration: 0s !important; animation-iteration-count: 1 !important; } }
+
+/* просмотр проекта: не перекрываем навигацию самого сайта — «назад» слева сверху, «открыть» иконкой справа снизу */
+#viewer-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+#viewer-open { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 46px; height: 46px; padding: 0; justify-content: center; font-size: 0; border-radius: 50%; }
+#viewer-open::after { content: '↗'; font-size: 18px; }
+
+.online-chip { position: fixed; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(20, 16, 24, .55); backdrop-filter: blur(8px); color: #b9f5c4; font: 600 13px var(--sans); }
+.online-chip:empty { display: none; }
+@media (pointer: coarse) { .online-chip { left: auto; right: 16px; top: max(16px, env(safe-area-inset-top)); bottom: auto; } }
+
+/* стрелка «куда идти» — всегда ко входу в галерею, внутри здания исчезает */
+#guide { position: fixed; left: 50%; top: max(16px, env(safe-area-inset-top)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(20, 16, 24, .55); backdrop-filter: blur(8px); color: var(--cream); font: 600 13px var(--sans); pointer-events: none; transition: opacity .5s, transform .5s var(--ease-out); }
+#guide svg { color: #ffd27a; transition: transform .12s linear; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+#guide.gone { opacity: 0; transform: translate(-50%, -8px); }
+@media (max-width: 600px) { #guide { top: calc(max(16px, env(safe-area-inset-top)) + 104px); } }
+
+.icon-btn { width: 44px; height: 44px; padding: 0 !important; justify-content: center; border-radius: 50%; }
+#guide { padding: 9px; }
+
+/* просмотр проекта: слой появляется/гаснет прозрачностью — его подменяет полёт камеры, а не «выпрыгивание» картины */
+#viewer { opacity: 0; transition: opacity .25s ease; }
+#viewer.shown { opacity: 1; transition: none; }
+.viewer-frame { transition: none !important; border-radius: 0 !important; }
+.viewer-poster { background-position: center !important; }
+
+/* пузырь с эмоцией кота */
+#cat-bubble { position: fixed; left: 0; top: 0; padding: 6px 14px 8px; border-radius: 18px; background: #fff; color: var(--ink); font: 700 26px/1 var(--serif); box-shadow: 0 6px 20px rgba(40, 30, 20, .18); pointer-events: none; opacity: 0; will-change: transform; }
+#cat-bubble::after { content: ''; position: absolute; left: 30%; bottom: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+#cat-bubble.on { animation: bubble-pop .35s cubic-bezier(.34, 1.56, .64, 1) forwards; }
+@keyframes bubble-pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+
+/* прелоадер: кот — одна группа, подпрыгивает целиком; лапы/хвост/голова вращаются вокруг суставов (координаты SVG) */
+
+/* прелоадер: целиком нарисован в Codex — 6 кадров «кот гонится за клубком» (кадры выровнены по клубку)
+   + бесшовная полоса земли, которая уезжает назад: кот бежит на месте */
+#loader .chase-stage { position: relative; width: min(420px, 82vw); aspect-ratio: 360 / 150; container-type: size; }
+/* анимации — только transform: они идут в потоке композитора и не замирают, пока главный поток компилирует шейдеры */
+#loader .ground { position: absolute; left: 0; right: 0; bottom: 5%; height: 28%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+#loader .ground i { position: absolute; left: 0; top: 0; height: 100%; width: 1382.8cqh;
+  background: url(../media/loader-ground.webp) 0 0 / auto 100% repeat-x; animation: ground-scroll 4.2s linear infinite; will-change: transform; }
+@keyframes ground-scroll { to { transform: translateX(-50%); } }
+#loader .cat-run { position: absolute; left: 27%; bottom: 13.8%; height: 80%; aspect-ratio: 276 / 200; overflow: hidden; }
+#loader .cat-run i { position: absolute; left: 0; top: 0; width: 600%; height: 100%;
+  background: url(../media/loader-chase.webp) 0 0 / 100% 100% no-repeat; animation: cat-frames .6s steps(6) infinite; will-change: transform; }
+@keyframes cat-frames { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { #loader .cat-run i, #loader .ground i { animation: none; } }
+
+/* тост «скопировано» сверху */
+.toast { position: fixed; left: 50%; top: max(18px, env(safe-area-inset-top)); z-index: 30; transform: translate(-50%, -14px); opacity: 0; pointer-events: none;
+  padding: 10px 18px; border-radius: 999px; background: rgba(28, 35, 64, .92); color: #fbf6e4; font: 500 15px var(--sans);
+  box-shadow: 0 8px 24px rgba(20, 20, 30, .22); transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }

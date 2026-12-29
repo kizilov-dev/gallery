@@ -1,0 +1,16 @@
+# зависимости и сборка
+node_modules/
+dist/
+
+# исходники ассетов: архивы паков, .blend, PNG 2–4K — сайту нужны только готовые файлы из public/media
+assets-src/
+
+# локальное окружение
+.env
+.env.*
+!.env.example
+.claude/
+*.log
+.DS_Store
+.vscode/
+.idea/

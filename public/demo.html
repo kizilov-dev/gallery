@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo project</title>
+<style>
+  body{margin:0;font:18px/1.6 system-ui,sans-serif;color:#2b2118;background:#fbf3e6}
+  header{min-height:70vh;display:grid;place-items:center;text-align:center;padding:12vh 24px 6vh;background:linear-gradient(160deg,var(--a),var(--b));color:#fff}
+  h1{font:400 clamp(40px,7vw,88px)/1 Georgia,serif;margin:0 0 16px}
+  main{max-width:720px;margin:0 auto;padding:48px 24px}
+  code{background:#efe3cf;padding:2px 6px;border-radius:4px}
+</style></head>
+<body>
+<header><div><h1 id="t">Demo project</h1><p>Your real website goes here.</p></div></header>
+<main>
+  <p>This is a placeholder. Replace the project's <code>url</code> in <code>src/content.js</code> with your site's address.</p>
+  <p>If a site doesn't load in this frame, it forbids embedding (<code>X-Frame-Options</code> or <code>frame-ancestors</code>). Allow this gallery's domain on that site's server, or use the "Open in new tab" button.</p>
+</main>
+<script>
+  const m={shop:['Online Store','#e8913f','#b5502c'],dashboard:['Analytics Dashboard','#2f8f83','#244a6b'],app:['Mobile App','#e9866a','#5a4b8c'],game:['Browser Game','#6b5bd1','#2a2a6b'],landing:['Promo Landing','#f2a3a3','#8a6bc4']};
+  const k=new URLSearchParams(location.search).get('p'); const v=m[k]||['Demo project','#e8913f','#5a4b8c'];
+  document.getElementById('t').textContent=v[0]; document.title=v[0];
+  document.body.style.setProperty('--a',v[1]); document.body.style.setProperty('--b',v[2]);
+</script>
+</body></html>
