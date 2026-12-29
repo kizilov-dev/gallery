@@ -292,7 +292,10 @@ addEventListener('pointermove', (e) => {
   if (S.mode === 'room' && !orbitDrag) hoverRoom();
   if (!orbitDrag || orbitDrag.id !== e.pointerId || S.mode !== 'room' || (desk && desk.dragging)) return;
   const dx = e.clientX - orbitDrag.x, dy = e.clientY - orbitDrag.y;
-  if (!orbitDrag.axis && Math.hypot(dx, dy) > 8) orbitDrag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  if (!orbitDrag.axis) {                                                // палец: мёртвая зона против дрожания при тапе, дальше — свободно в обе стороны
+    if (Math.hypot(dx, dy) < 8) return;
+    orbitDrag.axis = 'x';
+  }
   if (orbitDrag.pan) {                                                  // правая/средняя кнопка (или Shift) — сдвиг сцены
     const k = 0.0016 * S.zoom; S.yawT = null;
     panBy(-dx * k, dy * k);
@@ -300,10 +303,8 @@ addEventListener('pointermove', (e) => {
   } else if (orbitDrag.axis === 'x') {
     const k = orbitDrag.touch ? 0.008 : 0.006; S.yawT = null;
     S.orbitYaw -= dx * k; S.orbitVel = -dx * k / Math.max(1 / 60, 1 / 60);
-    if (!orbitDrag.touch) S.pitchT = S.orbitPitch = clamp(S.orbitPitch + dy * 0.004, -0.25, 0.8);
+    S.pitchT = S.orbitPitch = clamp(S.orbitPitch + dy * (orbitDrag.touch ? 0.005 : 0.004), -0.25, 0.8);
     canvas.style.cursor = 'grabbing';
-  } else if (orbitDrag.axis === 'y') {
-    S.pitchT = S.orbitPitch = clamp(S.orbitPitch + dy * 0.005, -0.25, 0.8);       // вертикальный свайп — наклон камеры
   }
   orbitDrag.x = e.clientX; orbitDrag.y = e.clientY;
 });
